@@ -30,11 +30,26 @@ class ControllerApp:
         header = ctk.CTkFrame(root, fg_color="transparent")
         header.pack(fill="x", padx=24, pady=(24, 8))
 
+        title_row = ctk.CTkFrame(header, fg_color="transparent")
+        title_row.pack(fill="x")
+
         ctk.CTkLabel(
-            header,
+            title_row,
             text="Wallpaper Fleet Management Hub",
             font=(FONT_FAMILY, 18, "bold"),
-        ).pack(anchor="w")
+        ).pack(side="left", anchor="w")
+
+        ctk.CTkButton(
+            title_row,
+            text="Change PAT",
+            width=92,
+            height=28,
+            corner_radius=8,
+            font=(FONT_FAMILY, 11),
+            fg_color="#2B2B2B",
+            hover_color="#3A3A3A",
+            command=self.change_pat,
+        ).pack(side="right", anchor="e")
 
         ctk.CTkLabel(
             header,
@@ -117,6 +132,17 @@ class ControllerApp:
             text_color="#9AA0A6",
         )
         self.status_label.pack(pady=(0, 12))
+
+    def change_pat(self) -> None:
+        new_token = config.prompt_for_token(parent=self.root)
+        if not new_token:
+            return
+        try:
+            config.save_github_token(new_token, override=True)
+            self.status_label.configure(text="GitHub PAT updated.")
+            messagebox.showinfo("PAT Updated", "New GitHub PAT saved successfully.")
+        except Exception as e:
+            messagebox.showerror("Storage Error", f"Could not save PAT: {e}")
 
     def browse_image(self) -> None:
         file_path = filedialog.askopenfilename(
