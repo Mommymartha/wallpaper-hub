@@ -1,7 +1,10 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 from PyInstaller.utils.hooks import collect_all
 
 datas = []
+if os.path.exists('controller/local_config.json'):
+    datas.append(('controller/local_config.json', 'controller'))
 binaries = []
 hiddenimports = []
 tmp_ret = collect_all('customtkinter')
